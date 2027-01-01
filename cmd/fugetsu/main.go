@@ -20,7 +20,7 @@ func main() {
 	debug.SetGCPercent(30)
 
 	if len(os.Args) < 2 {
-		fmt.Println("Usage: fugetsu <keygen|status|quote|tx>")
+		fmt.Println("Usage: fugetsu <keygen|status|quote|tx|sync>")
 		os.Exit(1)
 	}
 
@@ -33,8 +33,10 @@ func main() {
 		runQuote(os.Args[2:])
 	case "tx":
 		runTx(os.Args[2:])
+	case "sync":
+		runSync(os.Args[2:])
 	default:
-		fmt.Println("Unknown command. Available: keygen, status, quote, tx")
+		fmt.Println("Unknown command. Available: keygen, status, quote, tx, sync")
 		os.Exit(1)
 	}
 }
